@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template name="Call_API_Template" xmlns="http://ws.apache.org/ns/synapse">
+    <parameter name="uri"/>
+    <sequence>
+        <!-- route dynamiquement l'appel sortant vers l'URL reçue en paramètre -->
+        <header name="To" expression="$func:uri"/>
+        <call>                                                                                               │
+            <endpoint>                                                                                       │
+                <default/>                                                                                   │
+            </endpoint>                                                                                      │
+        </call>                                                                                              │
+   </sequence>                                                                                              │
+</template>
+        

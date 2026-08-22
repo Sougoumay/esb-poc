@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<template name="Format_Log_Template" xmlns="http://ws.apache.org/ns/synapse">
+    <parameter name="message"/>
+    <sequence>
+        <!-- expose le paramètre 'message' sous la propriété lue par CustomLoggerMediator -->
+        <property name="logMessage" expression="$func:message"/>
+        <class name="com.sougoumay.esb.mediator.CustomLoggerMediator"/>
+    </sequence>
+</template>

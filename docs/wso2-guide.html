@@ -1,0 +1,1010 @@
+<title>Premiers Pas WSO2</title>
+<style>
+  :root {
+    --bg: #F2F4F6;
+    --surface: #FFFFFF;
+    --surface-alt: #E7EBEE;
+    --ink: #1A2230;
+    --ink-soft: #4B5B67;
+    --ink-faint: #7C8A96;
+    --line: #D7DDE3;
+    --accent: #B85C24;
+    --accent-ink: #7A3C13;
+    --accent-soft: #F2E0CC;
+    --teal: #2B6E78;
+    --teal-soft: #DCEDEF;
+    --danger: #A23B2E;
+    --danger-soft: #F4DCD6;
+    --font-display: ui-sans-serif, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-body: Georgia, "Iowan Old Style", "Palatino Linotype", "Book Antiqua", serif;
+    --font-mono: ui-monospace, "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #10141B;
+      --surface: #171D26;
+      --surface-alt: #1E2530;
+      --ink: #E8E6E1;
+      --ink-soft: #A7B2BD;
+      --ink-faint: #6E7A86;
+      --line: #2A323E;
+      --accent: #E2924E;
+      --accent-ink: #F4C596;
+      --accent-soft: #3A2A1C;
+      --teal: #63B4BD;
+      --teal-soft: #16333A;
+      --danger: #D97E6E;
+      --danger-soft: #3A211C;
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #10141B;
+    --surface: #171D26;
+    --surface-alt: #1E2530;
+    --ink: #E8E6E1;
+    --ink-soft: #A7B2BD;
+    --ink-faint: #6E7A86;
+    --line: #2A323E;
+    --accent: #E2924E;
+    --accent-ink: #F4C596;
+    --accent-soft: #3A2A1C;
+    --teal: #63B4BD;
+    --teal-soft: #16333A;
+    --danger: #D97E6E;
+    --danger-soft: #3A211C;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.65;
+  }
+
+  a { color: var(--accent-ink); }
+
+  ::selection { background: var(--accent-soft); }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 240px minmax(0, 720px);
+    gap: 56px;
+    justify-content: center;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 24px 96px;
+  }
+
+  @media (max-width: 880px) {
+    .shell { grid-template-columns: minmax(0, 1fr); }
+    .toc { display: none; }
+    .toc-mobile { display: block; }
+  }
+
+  header.masthead {
+    grid-column: 1 / -1;
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 64px 24px 40px;
+    text-align: left;
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .eyebrow::before {
+    content: "";
+    display: inline-block;
+    width: 22px;
+    height: 1px;
+    background: var(--accent);
+  }
+
+  h1.title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.1rem, 4.2vw, 3rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+    margin: 0 0 18px;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+
+  .subtitle {
+    font-family: var(--font-body);
+    font-size: 1.15rem;
+    color: var(--ink-soft);
+    max-width: 60ch;
+    margin: 0 0 22px;
+  }
+
+  .masthead-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    border-top: 1px solid var(--line);
+    padding-top: 18px;
+  }
+  .masthead-meta strong { color: var(--ink-soft); font-weight: 600; }
+
+  /* TOC */
+  .toc {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+    padding-top: 8px;
+  }
+  .toc-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    margin-bottom: 14px;
+  }
+  .toc ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    border-left: 1px solid var(--line);
+  }
+  .toc a {
+    display: block;
+    text-decoration: none;
+    color: var(--ink-soft);
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    padding: 6px 0 6px 16px;
+    border-left: 2px solid transparent;
+    margin-left: -1px;
+  }
+  .toc a:hover { color: var(--accent-ink); border-left-color: var(--accent); }
+  .toc .num { font-family: var(--font-mono); color: var(--ink-faint); margin-right: 6px; }
+
+  .toc-mobile { display: none; margin: 0 0 40px; }
+  .toc-mobile summary {
+    cursor: pointer;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent-ink);
+    padding: 12px 16px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  .toc-mobile ol { list-style: none; margin: 10px 0 0; padding: 6px 4px; display: flex; flex-direction: column; gap: 2px; }
+  .toc-mobile a { text-decoration: none; color: var(--ink-soft); font-size: 14px; padding: 6px 12px; display: block; }
+
+  main { min-width: 0; }
+
+  section.chapter {
+    padding: 46px 0;
+    border-top: 1px solid var(--line);
+    scroll-margin-top: 24px;
+  }
+  section.chapter:first-of-type { border-top: none; padding-top: 0; }
+
+  .chapter-head {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .chapter-num {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--accent-ink);
+    background: var(--accent-soft);
+    border-radius: 4px;
+    padding: 2px 7px;
+    flex-shrink: 0;
+  }
+  h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.005em;
+    margin: 0;
+    text-wrap: balance;
+    color: var(--ink);
+  }
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.08rem;
+    margin: 30px 0 12px;
+    color: var(--ink);
+  }
+
+  p { margin: 0 0 16px; max-width: 68ch; }
+  ul, ol.plain { margin: 0 0 16px; padding-left: 22px; }
+  li { margin-bottom: 7px; max-width: 64ch; }
+
+  code {
+    font-family: var(--font-mono);
+    font-size: 0.86em;
+    background: var(--surface-alt);
+    padding: 1.5px 5px;
+    border-radius: 4px;
+    color: var(--ink);
+  }
+
+  pre {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 16px 18px;
+    overflow-x: auto;
+    margin: 0 0 20px;
+  }
+  pre code {
+    background: none;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.55;
+    color: var(--ink);
+  }
+  .tag { color: var(--teal); }
+  .attr { color: var(--accent-ink); }
+  .str { color: #5C7A3A; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .str { color: #9BC46B; }
+  }
+  :root[data-theme="dark"] .str { color: #9BC46B; }
+  .cmt { color: var(--ink-faint); font-style: italic; }
+
+  /* Spring anchor callout */
+  .anchor {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 4px 14px;
+    background: var(--teal-soft);
+    border-left: 3px solid var(--teal);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 22px 0;
+  }
+  .anchor-label {
+    grid-column: 1 / -1;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--teal);
+    font-weight: 600;
+  }
+  .anchor p { margin: 0; grid-column: 1/-1; font-family: var(--font-body); color: var(--ink); max-width: none; }
+  .anchor p:not(:last-child) { margin-bottom: 8px; }
+
+  .warn {
+    background: var(--danger-soft);
+    border-left: 3px solid var(--danger);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 18px;
+    margin: 22px 0;
+  }
+  .warn-label {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--danger);
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  .warn p { margin: 0; max-width: none; }
+
+  /* tables */
+  .tablewrap { overflow-x: auto; margin: 0 0 22px; border: 1px solid var(--line); border-radius: 8px; }
+  table { border-collapse: collapse; width: 100%; font-size: 14.5px; min-width: 480px; }
+  th, td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    background: var(--surface-alt);
+    font-weight: 600;
+  }
+  tr:last-child td { border-bottom: none; }
+  td { font-family: var(--font-body); color: var(--ink-soft); }
+  td strong { color: var(--ink); }
+  tbody tr:hover { background: var(--surface-alt); }
+
+  figure { margin: 26px 0; }
+  figure svg { max-width: 100%; height: auto; display: block; }
+  figcaption {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    margin-top: 10px;
+    max-width: 62ch;
+    line-height: 1.5;
+  }
+  .diagram-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 18px 8px;
+  }
+
+  svg text { font-family: var(--font-mono); fill: var(--ink); }
+  svg .lbl { font-family: var(--font-body); font-style: italic; fill: var(--ink-soft); }
+  svg .dim { stroke: var(--line); stroke-dasharray: 4 4; fill: none; }
+  svg .box { fill: var(--surface-alt); stroke: var(--ink-faint); stroke-width: 1; }
+  svg .box-accent { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1.3; }
+  svg .box-teal { fill: var(--teal-soft); stroke: var(--teal); stroke-width: 1.3; }
+  svg .flow { stroke: var(--ink-faint); stroke-width: 1.3; fill: none; }
+  svg .flow-accent { stroke: var(--accent); stroke-width: 1.5; fill: none; }
+
+  dl.glossary { margin: 0; }
+  dl.glossary > div {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 4px 20px;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  dl.glossary > div:last-child { border-bottom: none; }
+  dl.glossary dt {
+    font-family: var(--font-mono);
+    font-size: 13.5px;
+    color: var(--accent-ink);
+    font-weight: 600;
+  }
+  dl.glossary dd { margin: 0; font-family: var(--font-body); color: var(--ink-soft); max-width: 56ch; }
+  @media (max-width: 560px) {
+    dl.glossary > div { grid-template-columns: 1fr; }
+  }
+
+  .roadmap {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    counter-reset: step;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+  .roadmap li {
+    counter-increment: step;
+    position: relative;
+    padding: 4px 0 24px 38px;
+    max-width: none;
+  }
+  .roadmap li::before {
+    content: counter(step);
+    position: absolute;
+    left: 0; top: 2px;
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: var(--surface);
+    border: 1.5px solid var(--accent);
+    color: var(--accent-ink);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .roadmap li::after {
+    content: "";
+    position: absolute;
+    left: 11px; top: 26px; bottom: 0;
+    width: 1px;
+    background: var(--line);
+  }
+  .roadmap li:last-child::after { display: none; }
+  .roadmap strong { color: var(--ink); font-family: var(--font-display); }
+
+  footer.endnote {
+    grid-column: 1 / -1;
+    max-width: 720px;
+    margin: 24px auto 0;
+    padding-top: 30px;
+    border-top: 1px solid var(--line);
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    color: var(--ink-faint);
+    line-height: 1.7;
+  }
+</style>
+
+<header class="masthead">
+  <div class="eyebrow">Guide de lecture — avant de coder</div>
+  <h1 class="title">Comprendre WSO2 avant de mettre les mains dans le code</h1>
+  <p class="subtitle">
+    Tu connais Maven côté Spring Boot / Spring MVC, mais WSO2 Micro&nbsp;Integrator (MI) est un monde à part :
+    un serveur tiers qui exécute tes fichiers, pas une application que tu lances toi-même. Ce guide pose les
+    notions de base — une par une, avec des repères vers ce que tu connais déjà — avant qu'on écrive la moindre
+    ligne du PoC <code>my-esb-project</code>.
+  </p>
+  <div class="masthead-meta">
+    <span><strong>Contexte&nbsp;:</strong> PoC ESB inspiré d'une architecture d'intégration d'entreprise réelle</span>
+    <span><strong>Runtime&nbsp;:</strong> WSO2 Micro Integrator 4.6.0</span>
+    <span><strong>Pré-requis&nbsp;:</strong> aucun — juste ton expérience Maven/Spring</span>
+  </div>
+</header>
+
+<details class="toc-mobile">
+  <summary>Sommaire</summary>
+  <ol>
+    <li><a href="#s1">1 — Pourquoi un ESB existe</a></li>
+    <li><a href="#s2">2 — WSO2 MI, le serveur hôte</a></li>
+    <li><a href="#s3">3 — Synapse, le langage de médiation</a></li>
+    <li><a href="#s4">4 — Anatomie d'une requête</a></li>
+    <li><a href="#s5">5 — Les mediators</a></li>
+    <li><a href="#s6">6 — Le mediator Java et l'OSGi</a></li>
+    <li><a href="#s7">7 — Les templates, des fonctions XML</a></li>
+    <li><a href="#s8">8 — Le CAR, format de déploiement</a></li>
+    <li><a href="#s9">9 — Deux CAR, un seul registre</a></li>
+    <li><a href="#s10">10 — Docker : deux vitesses de déploiement</a></li>
+    <li><a href="#s11">11 — Glossaire</a></li>
+    <li><a href="#s12">12 — La feuille de route du PoC</a></li>
+  </ol>
+</details>
+
+<div class="shell">
+  <nav class="toc" aria-label="Sommaire">
+    <div class="toc-label">Sommaire</div>
+    <ol>
+      <li><a href="#s1"><span class="num">01</span>Pourquoi un ESB</a></li>
+      <li><a href="#s2"><span class="num">02</span>WSO2 MI, le serveur hôte</a></li>
+      <li><a href="#s3"><span class="num">03</span>Synapse, le langage</a></li>
+      <li><a href="#s4"><span class="num">04</span>Anatomie d'une requête</a></li>
+      <li><a href="#s5"><span class="num">05</span>Les mediators</a></li>
+      <li><a href="#s6"><span class="num">06</span>Mediator Java &amp; OSGi</a></li>
+      <li><a href="#s7"><span class="num">07</span>Templates = fonctions XML</a></li>
+      <li><a href="#s8"><span class="num">08</span>Le CAR de déploiement</a></li>
+      <li><a href="#s9"><span class="num">09</span>Deux CAR, un registre</a></li>
+      <li><a href="#s10"><span class="num">10</span>Docker, deux vitesses</a></li>
+      <li><a href="#s11"><span class="num">11</span>Glossaire</a></li>
+      <li><a href="#s12"><span class="num">12</span>Feuille de route</a></li>
+    </ol>
+  </nav>
+
+  <main>
+
+    <section class="chapter" id="s1">
+      <div class="chapter-head"><span class="chapter-num">01</span><h2>Pourquoi un ESB existe</h2></div>
+      <p>
+        Une grande entreprise fait souvent tourner plus de 70 applications métier (un ERP comme SAP, un
+        outil BTP comme Kairnial, un SIRH comme Lucca, Google Sheets, des SFTP, des bases SQL…). Chacune
+        parle un protocole et un format différents. Si chaque application
+        devait discuter directement avec chaque autre, on obtient une toile de connexions point-à-point :
+        pour <em>N</em> applications, jusqu'à <em>N&nbsp;×&nbsp;(N&nbsp;−&nbsp;1)</em> intégrations distinctes
+        à écrire et maintenir, chacune avec sa propre gestion d'authentification, de format, de retries…
+      </p>
+      <p>
+        Un <strong>ESB</strong> (Enterprise Service Bus) casse cette toile : chaque application ne parle
+        qu'à <em>un seul</em> intermédiaire — le bus — qui route, transforme et orchestre les messages entre
+        elles. Dans ce type d'architecture, ce bus est un logiciel bien réel : <strong>WSO2 Micro Integrator</strong>.
+        Le PoC qu'on va construire reproduit ce principe à l'échelle d'un seul domaine (la météo) pour que tu
+        voies tourner exactement les mêmes mécanismes que l'architecture réelle, sans sa complexité.
+      </p>
+      <div class="anchor">
+        <div class="anchor-label">Repère Spring Boot</div>
+        <p>
+          En Spring Boot, tu écris <em>une</em> application qui possède son code de bout en bout : ses
+          contrôleurs, ses services, ses appels sortants. Avec un ESB, tu n'écris plus « une application » —
+          tu écris des <strong>règles de routage et de transformation</strong> qu'un serveur partagé (WSO2 MI)
+          va interpréter pour le compte de dizaines de domaines différents, y compris des domaines que tu ne
+          codes pas toi-même.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" id="s2">
+      <div class="chapter-head"><span class="chapter-num">02</span><h2>WSO2 Micro Integrator, le serveur hôte</h2></div>
+      <p>
+        WSO2 MI est un <strong>runtime tiers</strong> : un logiciel que tu ne modifies pas, dans lequel tu
+        <em>déposes</em> tes propres artefacts pour qu'il les exécute. C'est déjà le cas dans ton environnement
+        : le conteneur <code>esb-poc-mi</code> tourne (image <code>wso2/wso2mi:4.6.0</code>), et écoute déjà
+        sur trois ports avant même que tu aies écrit une ligne de configuration :
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Port</th><th>Rôle</th></tr></thead>
+          <tbody>
+            <tr><td><code>8290</code></td><td>Passthrough HTTP — c'est ici que tes API REST (comme <code>/weather</code>) répondront</td></tr>
+            <tr><td><code>8253</code></td><td>Passthrough HTTPS — même chose, en TLS</td></tr>
+            <tr><td><code>9164</code></td><td>API de management — santé du serveur, admin</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        MI surveille en permanence deux dossiers sur son disque : <code>repository/deployment/server/carbonapps/</code>
+        (les applications à charger) et <code>lib/</code> / <code>dropins/</code> (les extensions Java). Déposer
+        un fichier au bon endroit suffit à l'activer — c'est tout le principe du déploiement WSO2, qu'on détaille
+        aux chapitres 8 à 10.
+      </p>
+      <div class="anchor">
+        <div class="anchor-label">Repère Spring Boot</div>
+        <p>
+          Avec Spring Boot, Tomcat est <em>embarqué</em> dans ton jar : ton processus, c'est le serveur.
+          Avec WSO2 MI, c'est l'inverse — <strong>le serveur existe déjà et tourne en continu</strong> ; tes
+          artefacts sont des plugins qu'on lui installe. Tu ne fais jamais <code>java -jar mon-truc.jar</code> :
+          tu déposes un fichier dans un dossier que MI surveille, et c'est lui qui décide de le charger.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" id="s3">
+      <div class="chapter-head"><span class="chapter-num">03</span><h2>Synapse, le langage de médiation</h2></div>
+      <p>
+        <strong>Synapse</strong> est le moteur de médiation que WSO2 MI fait tourner en interne, et le
+        dialecte XML dans lequel on écrit le comportement de ton intégration : quelles API exposer, quelles
+        étapes exécuter pour chaque requête, quels services externes appeler. Ce n'est pas un framework que tu
+        appelles depuis du code Java — c'est l'inverse : tu écris de la <strong>configuration déclarative</strong>,
+        et c'est Synapse (à l'intérieur de MI) qui l'interprète à chaque requête entrante.
+      </p>
+      <p>
+        Concrètement, un fichier Synapse ressemble à ceci — c'est une définition d'API, avec une ressource qui
+        répond aux requêtes <code>GET</code> :
+      </p>
+      <pre><code><span class="cmt">&lt;!-- fragment simplifié --&gt;</span>
+<span class="tag">&lt;api</span> <span class="attr">name</span>=<span class="str">"WeatherAPI"</span> <span class="attr">context</span>=<span class="str">"/weather"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;resource</span> <span class="attr">methods</span>=<span class="str">"GET"</span><span class="tag">&gt;</span>
+    <span class="tag">&lt;inSequence&gt;</span>
+      <span class="cmt">&lt;!-- les étapes s'exécutent dans l'ordre --&gt;</span>
+    <span class="tag">&lt;/inSequence&gt;</span>
+  <span class="tag">&lt;/resource&gt;</span>
+<span class="tag">&lt;/api&gt;</span></code></pre>
+      <div class="anchor">
+        <div class="anchor-label">Repère Spring Boot</div>
+        <p>
+          Le plus proche que tu connaisses est une <strong>chaîne de filtres / d'interceptors</strong> Spring —
+          une suite d'étapes traversées par chaque requête. Trois différences majeures : c'est écrit en XML et
+          non en Java ; ça se recharge sans recompiler ni relancer l'application (on dépose juste un nouveau
+          fichier) ; et le concept central n'est pas « couche métier », mais <strong>routage et
+          transformation de message</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" id="s4">
+      <div class="chapter-head"><span class="chapter-num">04</span><h2>Anatomie d'une requête</h2></div>
+      <p>
+        Voici exactement ce qui va se passer quand on appellera <code>GET /weather</code> sur le PoC qu'on va
+        construire — c'est le fil conducteur de tout ce guide.
+      </p>
+      <figure class="diagram-panel">
+        <svg viewBox="0 0 980 300" role="img" aria-label="Une requête GET /weather entre par le Client, traverse l'API WeatherAPI, exécute Format_Log_Template qui appelle en aval le mediator Java CustomLoggerMediator, puis exécute Call_API_Template qui appelle en aval l'API externe Open-Meteo, avant de repasser par respond et de revenir au Client.">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+            <marker id="arrow-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+
+          <!-- main row boxes -->
+          <rect class="box" x="10" y="110" width="110" height="56" rx="6"/>
+          <text x="65" y="143" text-anchor="middle">Client</text>
+
+          <rect class="box" x="170" y="110" width="170" height="56" rx="6"/>
+          <text x="255" y="136" text-anchor="middle">WeatherAPI</text>
+          <text x="255" y="152" text-anchor="middle" class="lbl" font-size="11">/weather — inSequence</text>
+
+          <rect class="box" x="390" y="110" width="180" height="56" rx="6"/>
+          <text x="480" y="136" text-anchor="middle">Format_Log_Template</text>
+          <text x="480" y="152" text-anchor="middle" class="lbl" font-size="11">call-template · étape 1</text>
+
+          <rect class="box" x="620" y="110" width="180" height="56" rx="6"/>
+          <text x="710" y="136" text-anchor="middle">Call_API_Template</text>
+          <text x="710" y="152" text-anchor="middle" class="lbl" font-size="11">call-template · étape 2</text>
+
+          <rect class="box" x="850" y="110" width="110" height="56" rx="6"/>
+          <text x="905" y="143" text-anchor="middle">respond</text>
+
+          <!-- branch down: mediator -->
+          <rect class="box-accent" x="390" y="222" width="200" height="56" rx="6"/>
+          <text x="490" y="248" text-anchor="middle">CustomLoggerMediator</text>
+          <text x="490" y="264" text-anchor="middle" class="lbl" font-size="11">Java, chargé via dropins/</text>
+
+          <!-- branch up: external -->
+          <rect class="box" x="605" y="16" width="210" height="56" rx="6" stroke-dasharray="4 3"/>
+          <text x="710" y="42" text-anchor="middle">Open-Meteo API</text>
+          <text x="710" y="58" text-anchor="middle" class="lbl" font-size="11">service externe (HTTPS)</text>
+
+          <!-- arrows main -->
+          <line class="flow" x1="120" y1="138" x2="164" y2="138" marker-end="url(#arrow)"/>
+          <text x="142" y="128" text-anchor="middle" font-size="11">GET /weather</text>
+
+          <line class="flow" x1="340" y1="138" x2="384" y2="138" marker-end="url(#arrow)"/>
+
+          <line class="flow" x1="570" y1="138" x2="614" y2="138" marker-end="url(#arrow)"/>
+
+          <line class="flow" x1="800" y1="138" x2="844" y2="138" marker-end="url(#arrow)"/>
+
+          <!-- branch to mediator -->
+          <line class="flow-accent" x1="480" y1="166" x2="480" y2="216" marker-end="url(#arrow-accent)"/>
+          <text x="565" y="196" text-anchor="middle" font-size="11" fill="var(--accent-ink)">&lt;class&gt; (OSGi)</text>
+
+          <!-- branch to external -->
+          <line class="flow" x1="710" y1="110" x2="710" y2="78" marker-end="url(#arrow)"/>
+          <text x="770" y="94" text-anchor="middle" font-size="11">HTTP GET</text>
+
+          <!-- return path -->
+          <path class="flow" d="M905,110 L905,90 L65,90 L65,104" marker-end="url(#arrow)" fill="none"/>
+          <text x="485" y="82" text-anchor="middle" font-size="11">réponse JSON</text>
+        </svg>
+      </figure>
+      <figcaption>
+        Trois étapes séquentielles (1, 2, respond) et deux appels en aval : un vers le mediator Java custom
+        (chargé séparément via <code>dropins/</code>), un vers l'API météo publique. Chaque boîte de la ligne
+        principale est une étape du <code>inSequence</code> ; les deux boîtes détachées montrent ce que ces
+        étapes déclenchent en dehors du pipeline synapse lui-même.
+      </figcaption>
+      <p>
+        Le vocabulaire de ce schéma revient partout dans WSO2&nbsp;: une <strong>API</strong> expose un
+        <strong>contexte</strong> (<code>/weather</code>) ; chaque <strong>resource</strong> répond à une
+        méthode HTTP ; son <strong>inSequence</strong> est la liste ordonnée d'étapes (les
+        <strong>mediators</strong>) exécutées pour construire la réponse ; un <strong>endpoint</strong> est la
+        cible d'un appel sortant ; et <code>respond</code> termine le traitement en renvoyant une réponse au
+        client. On détaille chacun de ces mots dans les chapitres suivants.
+      </p>
+    </section>
+
+    <section class="chapter" id="s5">
+      <div class="chapter-head"><span class="chapter-num">05</span><h2>Les mediators, la brique de base</h2></div>
+      <p>
+        Un <strong>mediator</strong> est une étape unique du pipeline : il reçoit le message en cours de
+        traitement, peut le lire, le modifier, ou déclencher un effet de bord (appel HTTP, log…), puis passe
+        la main au mediator suivant. WSO2 en fournit des dizaines de prêts à l'emploi&nbsp;:
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th>Mediator</th><th>Rôle</th></tr></thead>
+          <tbody>
+            <tr><td><code>log</code></td><td>Écrit une ligne dans les logs du serveur</td></tr>
+            <tr><td><code>property</code></td><td>Lit ou pose une variable sur le message en cours</td></tr>
+            <tr><td><code>call</code></td><td>Fait un appel HTTP sortant vers un endpoint</td></tr>
+            <tr><td><code>payloadFactory</code></td><td>Construit un nouveau corps de message (JSON/XML) à partir d'un gabarit</td></tr>
+            <tr><td><code>respond</code></td><td>Renvoie la réponse au client et arrête le pipeline</td></tr>
+            <tr><td><code>call-template</code></td><td>Invoque un template réutilisable (chapitre 7)</td></tr>
+            <tr><td><code>class</code></td><td>Invoque un mediator Java écrit sur mesure (chapitre 6)</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Toutes ces étapes partagent le même objet de travail : le <strong>MessageContext</strong>. C'est lui
+        qui « voyage » d'un mediator à l'autre tout au long du pipeline, en portant le corps du message et
+        toutes les propriétés que les étapes précédentes y ont déposées.
+      </p>
+      <div class="anchor">
+        <div class="anchor-label">Repère Spring Boot</div>
+        <p>
+          Le <code>MessageContext</code> ressemble à une <code>HttpServletRequest</code> enrichie qui
+          traverserait toute la chaîne de filtres, sauf qu'ici <em>chaque</em> mediator peut y lire et écrire
+          des propriétés arbitraires (<code>synCtx.getProperty(...)</code> /
+          <code>synCtx.setProperty(...)</code>) — c'est le mécanisme qu'utilise
+          <code>CustomLoggerMediator</code> pour lire <code>logMessage</code> et poser
+          <code>mediatorProcessed</code>.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" id="s6">
+      <div class="chapter-head"><span class="chapter-num">06</span><h2>Le mediator Java, et pourquoi l'OSGi</h2></div>
+      <p>
+        Quand les mediators fournis ne suffisent pas, on écrit une classe Java qui étend
+        <code>AbstractMediator</code> et implémente une seule méthode&nbsp;:
+      </p>
+      <pre><code><span class="tag">public class</span> CustomLoggerMediator <span class="tag">extends</span> AbstractMediator {
+  <span class="cmt">@Override</span>
+  <span class="tag">public boolean</span> mediate(MessageContext synCtx) {
+    String message = (String) synCtx.getProperty(<span class="str">"logMessage"</span>);
+    System.out.println(<span class="str">"=== [SOCLE CORE LOG] === "</span> + message);
+    synCtx.setProperty(<span class="str">"mediatorProcessed"</span>, <span class="str">"true"</span>);
+    <span class="tag">return true</span>; <span class="cmt">// true = le pipeline continue</span>
+  }
+}</code></pre>
+      <p>
+        Rien d'exotique dans ce code — c'est la <em>façon dont il est packagé et chargé</em> qui change tout.
+        Un jar Spring Boot est <strong>autonome</strong>&nbsp;: il embarque toutes ses dépendances et se lance
+        seul (<code>java -jar</code>), en créant son propre processus. Un mediator WSO2 n'a pas de
+        <code>main()</code> et ne se lance jamais seul : il doit être chargé <em>à l'intérieur</em> du
+        processus MI déjà en cours d'exécution, sous forme de <strong>bundle OSGi</strong> déposé dans le
+        dossier <code>dropins/</code>.
+      </p>
+      <figure class="diagram-panel">
+        <svg viewBox="0 0 940 210" role="img" aria-label="Comparaison : un jar Spring Boot se lance seul comme un processus autonome via java -jar, tandis qu'un bundle OSGi est déposé dans dropins et chargé par le processus WSO2 MI déjà en cours d'exécution, qui doit redémarrer pour le scanner.">
+          <defs>
+            <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <text x="10" y="26" font-size="11.5" class="lbl">Spring Boot</text>
+          <rect class="box" x="10" y="38" width="180" height="50" rx="6"/>
+          <text x="100" y="68" text-anchor="middle">app.jar</text>
+          <line class="flow" x1="196" y1="63" x2="250" y2="63" marker-end="url(#arrow2)"/>
+          <text x="223" y="53" text-anchor="middle" font-size="10.5">java -jar</text>
+          <rect class="box" x="256" y="38" width="220" height="50" rx="6"/>
+          <text x="366" y="63" text-anchor="middle">son propre processus JVM</text>
+          <text x="366" y="78" text-anchor="middle" class="lbl" font-size="10.5">démarre, écoute, tourne seul</text>
+
+          <text x="10" y="126" font-size="11.5" class="lbl">Mediator WSO2</text>
+          <rect class="box-accent" x="10" y="138" width="180" height="50" rx="6"/>
+          <text x="100" y="163" text-anchor="middle">mediator.jar</text>
+          <line class="flow-accent" x1="196" y1="163" x2="250" y2="163" marker-end="url(#arrow2)"/>
+          <text x="223" y="153" text-anchor="middle" font-size="10.5">dropins/</text>
+          <rect class="box-accent" x="256" y="138" width="220" height="50" rx="6"/>
+          <text x="366" y="158" text-anchor="middle">chargé PAR le processus MI</text>
+          <text x="366" y="173" text-anchor="middle" class="lbl" font-size="10.5">déjà en cours d'exécution</text>
+          <line class="flow-accent" x1="482" y1="163" x2="540" y2="163" marker-end="url(#arrow2)"/>
+          <rect class="warn-box box" x="546" y="138" width="220" height="50" rx="6" stroke="var(--danger)"/>
+          <text x="656" y="158" text-anchor="middle" fill="var(--danger)">restart de MI requis</text>
+          <text x="656" y="173" text-anchor="middle" class="lbl" font-size="10.5">dropins scanné au boot</text>
+        </svg>
+      </figure>
+      <figcaption>
+        En haut&nbsp;: un jar Spring Boot lance son propre processus. En bas&nbsp;: un bundle OSGi est
+        <em>ingéré</em> par un processus déjà démarré — d'où le redémarrage nécessaire, puisque
+        <code>dropins/</code> n'est scanné qu'au boot, jamais à chaud.
+      </figcaption>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th></th><th>Jar Spring Boot</th><th>Bundle OSGi (mediator WSO2)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Contient un <code>main()</code>&nbsp;?</strong></td><td>Oui</td><td>Non</td></tr>
+            <tr><td><strong>Dépendances</strong></td><td>Toutes embarquées (fat jar)</td><td>Fournies par l'hôte MI (scope <code>provided</code>)</td></tr>
+            <tr><td><strong>Rechargement</strong></td><td>Relancer le process</td><td>Redémarrer MI (dropins scanné au boot)</td></tr>
+            <tr><td><strong>Qui l'appelle&nbsp;?</strong></td><td>Ton propre code (<code>@Autowired</code>…)</td><td>Le XML Synapse, via <code>&lt;class name="..."/&gt;</code></td></tr>
+            <tr><td><strong>Visible depuis</strong></td><td>N/A</td><td>N'importe quel CAR déployé sur le même MI</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        C'est précisément ce dernier point qui justifie l'OSGi ici&nbsp;: le socle (<code>core</code>) et le
+        domaine (<code>domain-weather</code>) seront packagés en <strong>deux CAR distincts</strong> (chapitre
+        9). Si le mediator était embarqué à l'intérieur d'un seul CAR, il ne serait visible que par ce CAR-là.
+        En le déposant en <code>dropins/</code>, il devient une brique du socle utilisable par n'importe quel
+        domaine, exactement comme <code>esb-mediator</code> l'est pour les 70 domaines applicatifs d'une entreprise réelle.
+      </p>
+    </section>
+
+    <section class="chapter" id="s7">
+      <div class="chapter-head"><span class="chapter-num">07</span><h2>Les templates, des fonctions écrites en XML</h2></div>
+      <p>
+        Un <strong>template</strong> Synapse est une séquence de mediators nommée et paramétrable — l'équivalent
+        XML d'une fonction. On la déclare une fois, avec des <code>&lt;parameter&gt;</code>, puis on l'appelle
+        depuis n'importe quelle API avec <code>&lt;call-template&gt;</code> et des
+        <code>&lt;with-param&gt;</code>&nbsp;:
+      </p>
+      <pre><code><span class="cmt">&lt;!-- déclaration, une fois, dans le socle --&gt;</span>
+<span class="tag">&lt;template</span> <span class="attr">name</span>=<span class="str">"Call_API_Template"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;parameter</span> <span class="attr">name</span>=<span class="str">"uri"</span><span class="tag">/&gt;</span>
+  <span class="tag">&lt;sequence&gt;</span>
+    <span class="cmt">&lt;!-- appelle l'URL reçue en paramètre --&gt;</span>
+  <span class="tag">&lt;/sequence&gt;</span>
+<span class="tag">&lt;/template&gt;</span>
+
+<span class="cmt">&lt;!-- appel, depuis l'API du domaine --&gt;</span>
+<span class="tag">&lt;call-template</span> <span class="attr">target</span>=<span class="str">"Call_API_Template"</span><span class="tag">&gt;</span>
+  <span class="tag">&lt;with-param</span> <span class="attr">name</span>=<span class="str">"uri"</span> <span class="attr">value</span>=<span class="str">"https://api.open-meteo.com/..."</span><span class="tag">/&gt;</span>
+<span class="tag">&lt;/call-template&gt;</span></code></pre>
+      <p>
+        L'intérêt&nbsp;: écrire la logique d'appel HTTP générique <strong>une seule fois</strong> dans le
+        socle (<code>core/flow</code>), puis la réutiliser depuis chaque domaine sans la recopier. C'est très
+        exactement le rôle des ~100 templates de <code>esb-flow</code> dans une entreprise réelle — notre PoC n'en
+        aura que deux, mais le mécanisme est identique.
+      </p>
+      <div class="anchor">
+        <div class="anchor-label">Repère Spring Boot</div>
+        <p>
+          Pense à <code>call-template</code> + <code>with-param</code> comme à l'appel d'une méthode Java
+          avec des arguments nommés — sauf que la « méthode » est déclarée en XML, vit dans un module partagé
+          (le socle), et est résolue par le serveur au moment de l'exécution plutôt que liée au moment de la
+          compilation.
+        </p>
+      </div>
+    </section>
+
+    <section class="chapter" id="s8">
+      <div class="chapter-head"><span class="chapter-num">08</span><h2>Le CAR, le format de déploiement</h2></div>
+      <p>
+        Une <strong>Composite Application</strong> (fichier <code>.car</code>, en réalité un ZIP) est le
+        paquet que WSO2 MI sait charger. C'est ici que <code>mvn package</code> te surprendra le plus si tu
+        viens de Spring Boot&nbsp;:
+      </p>
+      <div class="tablewrap">
+        <table>
+          <thead><tr><th></th><th>Spring Boot</th><th>WSO2 MI</th></tr></thead>
+          <tbody>
+            <tr><td><strong><code>mvn package</code> produit</strong></td><td>un <code>.jar</code> exécutable autonome</td><td>un <code>.car</code> (ZIP), jamais exécuté seul</td></tr>
+            <tr><td><strong>Comment il tourne</strong></td><td><code>java -jar app.jar</code></td><td>déposé dans <code>carbonapps/</code>, chargé par MI</td></tr>
+            <tr><td><strong>Contenu</strong></td><td>classes compilées + dépendances</td><td>fichiers XML Synapse + un manifeste <code>artifact.xml</code></td></tr>
+            <tr><td><strong>Le manifeste</strong></td><td><code>META-INF/MANIFEST.MF</code> (technique, généré)</td><td><code>artifact.xml</code> — liste explicitement ce que contient le CAR</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        Le plugin Maven qui produit ce ZIP (<code>vscode-car-plugin</code>, le successeur actif de l'ancien
+        <code>car-maven-plugin</code>) ne compile pas de code&nbsp;: il assemble un dossier de ressources déjà
+        prêtes selon un format attendu, et le zippe. Le rôle de Maven ici n'est donc pas « compiler du Java »
+        mais « empaqueter et assembler des fichiers de configuration » — un usage de Maven assez éloigné de
+        ce que tu as vu jusqu'ici.
+      </p>
+    </section>
+
+    <section class="chapter" id="s9">
+      <div class="chapter-head"><span class="chapter-num">09</span><h2>Deux CAR, un seul registre</h2></div>
+      <p>
+        Notre PoC produira <strong>deux</strong> CAR&nbsp;: <code>my-esb-core.car</code> (les templates du
+        socle) et <code>my-esb-domain-weather.car</code> (l'API du domaine). Ils ne se connaissent pas au
+        moment du build — il n'y a <strong>aucune dépendance Maven</strong> entre les deux modules. Et
+        pourtant, l'API du domaine pourra appeler les templates du socle. Comment&nbsp;?
+      </p>
+      <p>
+        WSO2 MI maintient un <strong>registre unique</strong> (le <code>SynapseConfiguration</code>) partagé
+        par tous les CAR déployés sur le même serveur. Chaque CAR, en se déployant, y enregistre ses propres
+        artefacts (templates, API…). Un <code>&lt;call-template&gt;</code> résout sa cible dans ce registre
+        <strong>au moment de l'exécution</strong>, pas au moment du build — peu importe quel CAR a déposé le
+        template, du moment qu'il est présent sur le même MI.
+      </p>
+      <figure class="diagram-panel">
+        <svg viewBox="0 0 900 340" role="img" aria-label="À l'intérieur du processus WSO2 Micro Integrator, le CAR socle déploie ses deux templates dans un registre Synapse partagé, et le CAR domaine y déploie son API WeatherAPI. Au runtime, WeatherAPI résout call-template contre ce registre partagé — aucun lien direct n'existe entre les deux CAR eux-mêmes.">
+          <defs>
+            <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+            <marker id="arrow3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="var(--accent)"/>
+            </marker>
+          </defs>
+          <rect x="20" y="16" width="860" height="304" rx="12" fill="none" stroke="var(--ink-faint)" stroke-dasharray="5 4"/>
+          <text x="40" y="40" font-size="11.5" class="lbl">processus WSO2 Micro Integrator</text>
+
+          <rect class="box-teal" x="60" y="60" width="230" height="56" rx="6"/>
+          <text x="175" y="92" text-anchor="middle">my-esb-core.car</text>
+
+          <rect class="box-teal" x="610" y="60" width="230" height="56" rx="6"/>
+          <text x="725" y="92" text-anchor="middle">my-esb-domain-weather.car</text>
+
+          <rect class="box" x="270" y="200" width="360" height="100" rx="8"/>
+          <text x="450" y="222" text-anchor="middle" font-size="11.5" class="lbl">registre Synapse partagé</text>
+          <rect class="box" x="292" y="234" width="150" height="34" rx="5"/>
+          <text x="367" y="256" text-anchor="middle" font-size="11">2 templates</text>
+          <rect class="box" x="458" y="234" width="150" height="34" rx="5"/>
+          <text x="533" y="256" text-anchor="middle" font-size="11">WeatherAPI</text>
+
+          <line class="flow" x1="175" y1="116" x2="367" y2="230" marker-end="url(#arrow3)"/>
+          <text x="230" y="180" font-size="10.5">déploie au démarrage</text>
+
+          <line class="flow" x1="725" y1="116" x2="533" y2="230" marker-end="url(#arrow3)"/>
+          <text x="660" y="180" font-size="10.5">déploie au démarrage</text>
+
+          <line class="flow-accent" x1="533" y1="251" x2="442" y2="251" marker-end="url(#arrow3-accent)"/>
+          <text x="487" y="241" text-anchor="middle" font-size="10" fill="var(--accent-ink)">call-template</text>
+        </svg>
+      </figure>
+      <figcaption>
+        Aucune flèche ne relie directement les deux CAR&nbsp;: chacun ne connaît que le registre partagé.
+        C'est ce découplage qui permet à une entreprise de faire évoluer des dizaines de domaines indépendamment
+        du socle commun.
+      </figcaption>
+      <p>
+        Seule règle pratique&nbsp;: les deux CAR doivent être présents <em>en même temps</em> sur le serveur
+        pour qu'un appel fonctionne — on déploiera donc le CAR du socle en premier, par prudence.
+      </p>
+    </section>
+
+    <section class="chapter" id="s10">
+      <div class="chapter-head"><span class="chapter-num">10</span><h2>Docker&nbsp;: deux vitesses de déploiement</h2></div>
+      <p>
+        Le chapitre 6 l'a annoncé&nbsp;: le mediator Java (dropins) exige un redémarrage, alors que les CAR
+        (carbonapps) se rechargent à chaud. Cette asymétrie se retrouve directement dans la façon dont on va
+        organiser <code>docker/</code>&nbsp;:
+      </p>
+      <figure class="diagram-panel">
+        <svg viewBox="0 0 900 220" role="img" aria-label="Le jar du mediator est copié dans l'image Docker au moment du build, ce qui fige son contenu et impose de recréer le conteneur pour le charger. Les fichiers CAR, eux, sont copiés dans un dossier monté en volume à tout moment, et sont chargés à chaud sans recréer le conteneur.">
+          <defs>
+            <marker id="arrow4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+            </marker>
+          </defs>
+          <text x="10" y="24" font-size="11.5" class="lbl">mediator.jar — build time</text>
+          <rect class="box" x="10" y="36" width="170" height="50" rx="6"/>
+          <text x="95" y="66" text-anchor="middle" font-size="12">docker compose build</text>
+          <line class="flow" x1="186" y1="61" x2="234" y2="61" marker-end="url(#arrow4)"/>
+          <text x="210" y="51" text-anchor="middle" font-size="10">COPY, figé dans l'image</text>
+          <rect class="box" x="240" y="36" width="140" height="50" rx="6"/>
+          <text x="310" y="66" text-anchor="middle" font-size="12">dropins/</text>
+          <line class="flow" x1="386" y1="61" x2="434" y2="61" marker-end="url(#arrow4)"/>
+          <rect x="440" y="36" width="220" height="50" rx="6" fill="var(--danger-soft)" stroke="var(--danger)"/>
+          <text x="550" y="61" text-anchor="middle" font-size="12" fill="var(--danger)">recreate du conteneur requis</text>
+
+          <text x="10" y="134" font-size="11.5" class="lbl">*.car — à tout moment</text>
+          <rect class="box-teal" x="10" y="146" width="170" height="50" rx="6"/>
+          <text x="95" y="176" text-anchor="middle" font-size="12">cp *.car carbonapps/</text>
+          <line class="flow" x1="186" y1="171" x2="234" y2="171" marker-end="url(#arrow4)"/>
+          <text x="210" y="161" text-anchor="middle" font-size="10">volume monté</text>
+          <rect class="box-teal" x="240" y="146" width="140" height="50" rx="6"/>
+          <text x="310" y="176" text-anchor="middle" font-size="12">carbonapps/</text>
+          <line class="flow" x1="386" y1="171" x2="434" y2="171" marker-end="url(#arrow4)"/>
+          <rect x="440" y="146" width="220" height="50" rx="6" fill="var(--teal-soft)" stroke="var(--teal)"/>
+          <text x="550" y="171" text-anchor="middle" font-size="12" fill="var(--teal)">hot-deploy, sans redémarrage</text>
+        </svg>
+      </figure>
+      <figcaption>
+        Même geste apparent (« copier un fichier »), deux mécaniques différentes&nbsp;: le jar est figé dans
+        l'image au moment du <code>build</code> (donc il faut recréer le conteneur pour le voir apparaître),
+        les CAR vivent dans un volume que MI surveille en continu.
+      </figcaption>
+      <p>
+        Concrètement&nbsp;: on ajoutera un <code>Dockerfile</code> qui copie
+        <code>my-esb-mediator-1.0.0.jar</code> dans <code>dropins/</code> à la construction de l'image ; le
+        volume déjà en place sur <code>carbonapps/</code> (visible dans ton <code>docker-compose.yml</code>
+        actuel) continuera de servir pour les deux <code>.car</code>, qu'on pourra copier à chaud sans jamais
+        toucher au conteneur.
+      </p>
+    </section>
+
+    <section class="chapter" id="s11">
+      <div class="chapter-head"><span class="chapter-num">11</span><h2>Glossaire</h2></div>
+      <dl class="glossary">
+        <div><dt>ESB</dt><dd>Enterprise Service Bus — le bus central par lequel transitent les échanges entre applications.</dd></div>
+        <div><dt>WSO2 MI</dt><dd>Micro Integrator — le serveur (runtime) qui exécute la configuration Synapse. Le processus qui tourne déjà dans ton conteneur <code>esb-poc-mi</code>.</dd></div>
+        <div><dt>Synapse</dt><dd>Le langage XML déclaratif interprété par MI, et son moteur de médiation interne.</dd></div>
+        <div><dt>MessageContext</dt><dd>L'objet qui transporte le message et ses propriétés d'un mediator à l'autre tout au long du pipeline.</dd></div>
+        <div><dt>Mediator</dt><dd>Une étape unique du pipeline : lit/modifie le message, ou déclenche un effet de bord.</dd></div>
+        <div><dt>Sequence</dt><dd>Une liste ordonnée de mediators — <code>inSequence</code> pour le chemin nominal, <code>faultSequence</code> pour les erreurs.</dd></div>
+        <div><dt>Template</dt><dd>Une séquence nommée et paramétrable, réutilisable via <code>call-template</code> — l'équivalent XML d'une fonction.</dd></div>
+        <div><dt>Endpoint</dt><dd>La cible (URL) d'un appel sortant déclenché par un mediator <code>call</code>.</dd></div>
+        <div><dt>Class mediator</dt><dd>Un mediator écrit en Java, invoqué depuis Synapse via <code>&lt;class name="..."/&gt;</code>.</dd></div>
+        <div><dt>OSGi bundle</dt><dd>Le format de packaging Java attendu dans <code>dropins/</code> — un jar « module », chargé par un hôte plutôt que lancé seul.</dd></div>
+        <div><dt>dropins/</dt><dd>Dossier scanné au démarrage de MI pour charger les bundles OSGi. Requiert un restart pour prendre en compte un nouveau jar.</dd></div>
+        <div><dt>CAR / CApp</dt><dd>Composite Application — le fichier ZIP (<code>.car</code>) que MI sait déployer, décrit par un <code>artifact.xml</code>.</dd></div>
+        <div><dt>carbonapps/</dt><dd>Dossier surveillé en continu par MI pour charger/décharger des CAR à chaud, sans redémarrage.</dd></div>
+        <div><dt>SynapseConfiguration</dt><dd>Le registre unique, partagé par tous les CAR déployés sur un même MI, où se résolvent les <code>call-template</code> au runtime.</dd></div>
+      </dl>
+    </section>
+
+    <section class="chapter" id="s12">
+      <div class="chapter-head"><span class="chapter-num">12</span><h2>La feuille de route du PoC</h2></div>
+      <p>
+        Maintenant que le vocabulaire est posé, voici comment il s'incarne dans les fichiers qu'on va créer
+        — c'est exactement l'ordre du plan déjà validé, chapitre par chapitre de ce guide&nbsp;:
+      </p>
+      <ol class="roadmap">
+        <li><strong>Java 21 + Maven en local</strong> — les outils pour compiler ce qui suit (chap. 6 et 8 t'expliquent <em>ce que</em> Maven va produire, ici, et pourquoi ce n'est pas un jar exécutable).</li>
+        <li><strong><code>core/mediator</code></strong> — le <code>CustomLoggerMediator</code> du chapitre 6, packagé en bundle OSGi.</li>
+        <li><strong><code>core/flow</code></strong> — les deux templates du chapitre 7&nbsp;: <code>Call_API_Template</code> et <code>Format_Log_Template</code>.</li>
+        <li><strong><code>core/capp</code></strong> — le CAR socle du chapitre 8, qui embarque les templates (pas le mediator, cf. chapitre 6).</li>
+        <li><strong><code>domain-weather</code></strong> — l'API <code>WeatherAPI</code> du chapitre 4, packagée en second CAR (chapitre 9).</li>
+        <li><strong><code>docker/</code></strong> — le <code>Dockerfile</code> et le <code>docker-compose.yml</code> mis à jour selon les deux vitesses du chapitre 10.</li>
+        <li><strong>Vérification</strong> — un <code>curl /weather</code> et une ligne <code>=== [SOCLE CORE LOG] ===</code> dans les logs, la preuve que tout le schéma du chapitre 4 a fonctionné de bout en bout.</li>
+      </ol>
+    </section>
+
+  </main>
+
+  <footer class="endnote">
+    Document de référence — généré pour accompagner la reconstruction pas-à-pas du PoC <code>my-esb-project</code>,
+    à lire avant d'exécuter le plan d'implémentation.
+  </footer>
+</div>

@@ -1,0 +1,20 @@
+name: esb-poc
+
+services:
+  wso2mi:
+    image: wso2/wso2mi:${MI_VERSION}
+    container_name: esb-poc-mi
+    ports:
+      - "8290:8290" # HTTP passthrough (APIs/Proxies)
+      - "8253:8253" # HTTPS passthrough
+      - "9164:9164" # Management API (health checks, admin)
+    volumes:
+      - ./carbonapps:/home/wso2carbon/wso2mi-${MI_VERSION}/repository/deployment/server/carbonapps
+      - ./logs:/home/wso2carbon/wso2mi-${MI_VERSION}/repository/logs
+    healthcheck:
+      test: ["CMD-SHELL", "nc -z localhost 8290 && nc -z localhost 9164"]
+      interval: 30s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    restart: unless-stopped
